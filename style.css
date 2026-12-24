@@ -1,0 +1,136 @@
+* {box-sizing:border-box}
+:root {
+  --ink:#272033; --muted:#675e70; --plum:#672d68; --line:#e7e2e8;
+  color:var(--ink); background:#f6f5f8; font:15px/1.45 "Segoe UI",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+body,h1,h2,p {margin:0}
+main {max-width:1180px;width:94%;margin:36px auto}
+header,footer,.actions,.filters,.vendor,button,.eyebrow,.pill {display:flex;align-items:center}
+header,footer {justify-content:space-between;gap:12px}
+h1,h2 {font:normal 50px/1.12 Georgia,serif;letter-spacing:-1.6px}
+.eyebrow {color:var(--plum);font-size:12px;font-weight:700;letter-spacing:1.55px;text-transform:uppercase;gap:9px;margin-bottom:6px}
+.dot {background:#8c578e;width:8px;height:8px;border-radius:50%}
+.actions {gap:10px}
+button,input,select {font:inherit;color:inherit;cursor:pointer}
+button,select,#amount {background:white;border:1px solid #d6ceda;border-radius:10px;min-height:42px}
+button {justify-content:center;gap:9px;padding:0 16px;font-weight:600;font-size:14px}
+button:hover:enabled,select:hover {border-color:var(--plum);background:#f5eef6}
+button:disabled {opacity:.55;cursor:default}
+.primary {background:var(--plum);color:white;border-color:var(--plum)}
+.primary:hover:enabled {background:#482349}
+svg {fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible {outline:3px solid #9a55bb;outline-offset:3px}
+.summary {
+  display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 20px;
+  padding:24px 0;color:white;background:linear-gradient(112deg,#30223d,#46274e 70%,#582e56);
+  border-radius:17px;box-shadow:0 5px 16px #2c093607;
+}
+.summary > div {padding:0 30px}
+.summary > div + div {border-left:1px solid #ffffff30}
+.summary span,.summary small {display:block;color:#f3e7f2;font-size:14px;font-weight:500}
+.summary strong {display:block;font-size:clamp(26px,3vw,34px);line-height:1.24;font-weight:600;letter-spacing:-1px;margin:6px 0}
+.summary small {font-size:13px;font-weight:400;color:#e3cce4}
+#flagged {color:#ffd49f}
+.ledger {border-radius:17px;background:white;border:1px solid var(--line);box-shadow:0 6px 24px #29173305}
+.filters {gap:16px;align-items:flex-end;padding:20px 24px}
+label, #selection {font-size:13px;font-weight:600;color:var(--muted)}
+select {display:block;font-size:14px;font-weight:500;padding:0 10px;width:100%;margin-top:5px;color:var(--ink)}
+.filters label {width:180px}
+#selection {margin:0 0 10px auto;font-weight:500;white-space:nowrap}
+table {width:100%;border-spacing:0;border-collapse:collapse;font-size:14px}
+th,td {padding:11px 12px;text-align:left;border-top:1px solid var(--line)}
+thead th {background:#faf9fb;color:var(--muted);font-size:12px;font-weight:600}
+th:first-child,td:first-child {padding-left:24px;width:45px;padding-right:2px}
+th:last-child,td:last-child {padding-right:21px;width:100px}
+tbody th {font-weight:500}
+input[type=checkbox] {width:17px;height:17px;accent-color:var(--plum);margin:0;vertical-align:middle}
+input:disabled {cursor:default;opacity:.5}
+.vendor {gap:12px}
+.logo {background:#ebe7f9;color:#524282;padding:8px 0;border-radius:10px;font-size:12px;font-weight:700;width:38px;display:grid;place-items:center}
+.logo[data-color="0"] {background:#f7ecdb;color:#8b5521}
+.logo[data-color="2"] {background:#f4e3ed;color:#8e375e}
+.logo[data-color="3"] {background:#daefee;color:#176260}
+.supplier {font-weight:600}
+.id {display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.issued {color:#554b5e}
+.money {text-align:right}
+.total {font-weight:650}
+.pill {font-size:12px;font-weight:600;color:#226754;background:#e1f4ec;padding:5px 10px;border-radius:20px;width:max-content;gap:7px}
+.pill:before {content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+[data-state=missing] .pill {background:#fff1d7;color:#87500a}
+[data-state=mismatch] .pill {background:#ffe5e5;color:#983245}
+[data-state=mismatch] .tax {color:#a12739;font-weight:600}
+.open button {background:#f6eff8;color:var(--plum);font-size:13px;border:1px solid transparent;min-height:33px;width:100%;padding:0 10px;border-radius:8px}
+[data-state=balanced] button {background:white;color:var(--muted)}
+#empty {border-top:1px solid var(--line);text-align:center;padding:40px 10px;color:var(--muted)}
+footer {margin:16px 3px;color:var(--muted);font-size:13px}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog {width:min(440px,93%);border:none;border-radius:20px;padding:28px;color:var(--ink);box-shadow:0 30px 90px #130a2433}
+dialog::backdrop {background:#1b102868;backdrop-filter:blur(3px)}
+h2 {font-size:34px;letter-spacing:-.7px}
+dl {display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:18px;background:#f8f6fa;border-radius:14px;margin:20px 0}
+dd {text-align:right;margin:0;font-weight:600}
+dt,#hint {color:var(--muted)}
+#amount {cursor:text;padding:9px 12px;display:block;width:100%;margin-top:5px}
+#hint {margin:10px 0 24px;font-size:13px}
+dialog .actions {justify-content:flex-end}
+@media (max-width:980px) {
+  main {width:96%;margin:23px auto}
+  .summary > div {padding:0 18px}
+  th,td {padding:10px 6px}
+  th:first-child,td:first-child {padding-left:14px;width:38px}
+  th:last-child,td:last-child {padding-right:10px;width:85px}
+  .filters {padding:16px 14px;gap:10px}
+  .filters label {width:155px}
+  .vendor {gap:7px}
+  .logo {display:none}
+}
+@media (max-width:800px) {
+  main {width:min(620px,93%)}
+  header,footer {align-items:stretch;flex-direction:column}
+  .actions {align-self:stretch}
+  .actions button {flex-grow:1}
+  h1 {font-size:39px}
+  .summary {grid-template-columns:1fr 1fr;gap:12px 0;padding:16px 0;margin:16px 0}
+  .summary > div {padding:0 14px}
+  .summary > div:last-child {grid-column:1/-1;border-left:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #ffffff30;padding-top:10px}
+  .summary strong {font-size:clamp(19px,5.9vw,25px);margin:3px 0}
+  .summary span,.summary small {font-size:12px}
+  #flagged {font-size:18px;margin:0}
+  #breakdown {margin-left:auto}
+  .filters {display:grid;grid-template-columns:1fr 1fr}
+  .filters label {width:100%;min-width:0}
+  #selection {margin:auto 0 10px;font-size:12px;white-space:normal;text-align:center}
+  table,tbody {display:block}
+  thead {display:block;padding:9px 15px;border-top:1px solid var(--line);background:#faf9fb}
+  thead th {display:none}
+  thead th:first-child {padding:0;display:flex;align-items:center;gap:10px;width:auto;border:0}
+  thead th:first-child:after {content:"Select all eligible"}
+  tbody tr {display:grid;grid-template-columns:28px 1fr 1fr 1fr;grid-template-areas:"select vendor vendor open" "issued issued issued pill" "net net tax total";padding:14px;align-items:center;gap:10px 0;border-top:1px solid var(--line)}
+  tbody td,tbody th,tbody td:first-child,tbody td:last-child {border:0;width:auto;padding:0}
+  tbody th {grid-area:vendor}
+  .select {grid-area:select}
+  .open {grid-area:open}
+  .issued {grid-area:issued;font-size:12px}
+  .issued:before {content:"Issued "}
+  .result {grid-area:pill;justify-self:end}
+  .money {font-size:14px}
+  .money:before {display:block;content:attr(data-label);font-size:12px;color:var(--muted);font-weight:400}
+  .net {grid-area:net;text-align:left}
+  .tax {grid-area:tax}
+  .total {grid-area:total}
+  .logo {display:grid}
+  footer {gap:6px;font-size:12px}
+}
+@media (max-width:390px) {
+  .logo {display:none}
+  .summary small {font-size:11px}
+  .summary > div {padding:0 10px}
+  .summary > div:last-child {gap:5px}
+  .filters label,#selection {font-size:11px}
+  select {font-size:13px;padding:0 4px}
+  .actions button {padding:0 9px}
+  dialog {padding:20px}
+  dl {font-size:13px}
+}
